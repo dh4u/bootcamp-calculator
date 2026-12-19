@@ -1,5 +1,5 @@
 import React from 'react';
-import {buttonPush} from '../calculator.js';
+import { evaluateArithmetic } from '../evaluateArithmetic.js';
 import Buttons from './Buttons.js';
 import Display from './Display.js';
 
@@ -19,13 +19,18 @@ class Calculator extends React.Component{
         //console.log("calculateTotal:currentDisplayValue:" + this.state.value);
         if( this.state.value && this.hasCalculation(this.state.value) ){
             console.log('should calculate: ' + this.state.value);
-            return eval(this.state.value);
+            try {
+                return evaluateArithmetic(this.state.value);
+            } catch (error) {
+                return 'Error';
+            }
         }
     }
 
     // tells us if the display has a calculation in it
     hasCalculation(value){
         if (value){
+            value = String(value);
             if( value.search('%') != -1
             || value.search('[/]') != -1
             || value.search('[*]') != -1
@@ -56,7 +61,7 @@ class Calculator extends React.Component{
     handleClick(button){
 
         const buttomText = button['text'];
-        const currentDisplayValue = this.state.value;
+        const currentDisplayValue = String(this.state.value).startsWith('Error') ? 0 : this.state.value;
         const lastButton = this.state.lastButton;
         let newDisplayValue;
         let temp;

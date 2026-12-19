@@ -1,3 +1,4 @@
+import { evaluateArithmetic } from './evaluateArithmetic.js';
 var lastButton;
 var temp;
 
@@ -69,7 +70,7 @@ export function calculateTotal(){
     //console.log(displayValue);
     if( hasCalculation(displayValue) ){
         //console.log('should calculate');
-        setCurrentDisplayValue(eval(displayValue));
+        setCurrentDisplayValue(evaluateArithmetic(displayValue));
     }
 }
 
