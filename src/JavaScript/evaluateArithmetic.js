@@ -20,7 +20,7 @@ export function evaluateArithmetic(value) {
 
   function number() {
     skipWhitespace()
-    const match = input.slice(position).match(/^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?/i)
+    const match = input.slice(position).match(/^(?:Infinity|NaN|(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)/)
     if (!match) throw new Error('Invalid arithmetic expression')
     position += match[0].length
     return Number(match[0])

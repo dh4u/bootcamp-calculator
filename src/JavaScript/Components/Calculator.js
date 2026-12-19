@@ -61,7 +61,7 @@ class Calculator extends React.Component{
     handleClick(button){
 
         const buttomText = button['text'];
-        const currentDisplayValue = this.state.value === 'Error' ? 0 : this.state.value;
+        const currentDisplayValue = String(this.state.value).startsWith('Error') ? 0 : this.state.value;
         const lastButton = this.state.lastButton;
         let newDisplayValue;
         let temp;
