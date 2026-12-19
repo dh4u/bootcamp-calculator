@@ -21,6 +21,6 @@ export default defineConfig(({ mode }) => {
     ],
     server: { port: 3000 },
     define: { ...definitions, 'process.env.PUBLIC_URL': '""' },
-    test: { environment: 'jsdom', globals: true }
+    test: { environment: 'jsdom', globals: true, include: ['src/**/*.{test,spec}.{js,jsx}'] }
   }
 })
